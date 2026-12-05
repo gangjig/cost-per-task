@@ -50,6 +50,7 @@ cost-per-task analyze runs.jsonl         # your harness log -> ranked table
 cost-per-task analyze runs.jsonl --format json --output report.json
 cost-per-task analyze router.jsonl --cache-loss-fraction 1  # price mid-session model switches
 cost-per-task demo-handoff --from-model gpt-5 --to-model gpt-5-mini  # handoff curve on the bundled experiment log
+cost-per-task demo-tax                   # harness tax breakdown on the bundled sample log
 cost-per-task prices                     # show the price table in effect
 cost-per-task analyze runs.jsonl --prices my-prices.json   # override prices
 ```
@@ -85,6 +86,7 @@ invocation for a single task, as produced by your harness:
 | `latency_s` | no (0) | Wall-clock seconds for the attempt. |
 | `attempts` | no | Informational only: 1-based ordinal of the attempt within the task. Grouping never relies on it. |
 | `run_id` | no | Identifies one *run* (one session) when the same task was executed several times — e.g. a handoff experiment that ran each task under several switch points. Ignored by `analyze`; required by `handoff`. |
+| `agent` | no | Names the agent that made the call within a session — e.g. `main` for the root agent, `researcher` for a spawned sub-agent. Ignored by `analyze`; used by `tax` to separate sub-agent spend. |
 
 ## Semantics (the decisions that matter)
 
@@ -257,6 +259,75 @@ caching off, and a single cache invalidation raised the bill by ~5%.
 The main analysis could not show either number; this report prices
 both from your own logs.
 
+## Harness tax breakdown: where the bill actually goes
+
+Every report above totals a log without asking *what the tokens were
+doing*. In an agent loop, most input tokens are not new information:
+the same system prompt and tool definitions are re-sent on every
+round, the accumulated conversation is dragged along and re-read with
+them, and a harness that fans out to sub-agents pays for whole extra
+sessions. `tax` splits one log's total cost into four buckets:
+
+```bash
+cost-per-task tax runs.jsonl
+cost-per-task demo-tax  # bundled sample
+```
+
+- **Repeated prefix** — the system prompt and tool definitions,
+  re-sent (and re-billed) on every round.
+- **Accumulated context** — the conversation beyond the prefix
+  (earlier outputs, tool results), re-read on each round.
+- **New output** — tokens the model actually generated.
+- **Sub-agent calls** — whole attempts made by a spawned sub-agent
+  rather than the session's root agent.
+
+The split is exact — the four buckets sum to the same total `analyze`
+computes — and the largest bucket is flagged. The bundled sample
+(6 sessions: a gpt-5 root agent with a ~30K-token prefix and growing
+context, spawning a claude-haiku-4-5 sub-agent twice per session):
+
+| Bucket | Cost | Share |
+|---|---:|---:|
+| Repeated prefix (system prompt + tool definitions) **(largest)** | $0.3465 | 40% |
+| Accumulated context | $0.2020 | 23% |
+| New output | $0.1870 | 21% |
+| Sub-agent calls | $0.1347 | 15% |
+
+Semantics and assumptions (also printed in every report, so the
+numbers are never read as more precise than they are):
+
+- Sessions are attempts sharing a `run_id`, else a `task_id`, in log
+  order — the same grouping as the cache scenarios.
+- The repeated prefix is *estimated* as the session's first attempt's
+  `input_tokens`: the log does not separate the system prompt, the
+  tool definitions, and the initial task message inside it. That many
+  tokens of each later attempt's input are attributed to the prefix,
+  capped at the attempt's input (a compacted session invents no
+  context).
+- Cached input tokens are assumed to be a prefix of the attempt's
+  input — how provider prompt caches match — so they are attributed
+  to the repeated prefix first, then to accumulated context. Each
+  attempt's cost is partitioned token-class by token-class, which is
+  what makes the buckets sum exactly to the total.
+- Sub-agent calls are attempts whose `agent` field names a different
+  agent than the session's first attempt (the root agent, `main` when
+  the field is absent); a sub-agent attempt's whole cost lands in the
+  sub-agent bucket. **A log whose records carry no `agent` field
+  cannot be split this way**: the bucket reports $0 and an insight
+  says so, rather than inventing a split — any sub-agent spend is
+  then counted inside the other buckets.
+
+Motivation: HarnessTax ([arXiv:2612.05657](https://arxiv.org/abs/2612.05657))
+ran 7,092 tasks across 8 models × 3 harnesses and found that swapping
+the harness barely moved success rates — only 2 of 72 comparisons
+showed a detectable gap — while cost differed by up to 5.1× at equal
+success. The extra money concentrated in exactly these buckets: the
+system prompt and tool definitions re-sent every round (94% of one
+harness's extra spend on one benchmark; 18 of its 23 tools were never
+called yet consumed 31% of its cost), the ever-growing context, and
+sub-agent fan-out (3× the cost, no success gain, in one harness).
+This report runs the same decomposition on your own logs.
+
 ## Price table
 
 The bundled table (`src/cost_per_task/data/prices.json`) covers a handful
@@ -294,6 +365,12 @@ claude-sonnet-4-5), contexts growing ~10K tokens per step with nearly
 all of the accumulated context cache-served
 (`scripts/generate_cache_sample.py`).
 
+`src/cost_per_task/data/sample_tax.jsonl` is the harness-tax sample
+used by `demo-tax`: 6 sessions in which a gpt-5 root agent works six
+steps behind a ~30K-token prefix and spawns a claude-haiku-4-5
+sub-agent (marked with the `agent` field) twice per session
+(`scripts/generate_tax_sample.py`).
+
 ## Limitations
 
 - **Bring your own logs.** This tool does not call models or run evals; it
@@ -310,7 +387,7 @@ all of the accumulated context cache-served
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e . pytest
-python -m pytest        # 80 tests, fully offline
+python -m pytest        # 99 tests, fully offline
 ```
 
 ## Build your own
@@ -327,10 +404,12 @@ following into an LLM and it should produce a closely similar project:
 > calling out the ranking flip when the per-token-cheapest model loses
 > once its failures and retries are counted. The tool understands
 > prompt-cache discounts, can show what the cache is worth under
-> different scenarios, and can draw handoff curves for deciding when
-> switching models mid-task pays off. Include a bundled demo in which
-> the model with the lowest total spend still loses, because a large
-> share of its tasks never complete.
+> different scenarios, can draw handoff curves for deciding when
+> switching models mid-task pays off, and can split a log's bill into
+> a harness tax breakdown — repeated prefix, accumulated context, new
+> output, and sub-agent calls — flagging the largest bucket. Include
+> a bundled demo in which the model with the lowest total spend still
+> loses, because a large share of its tasks never complete.
 
 ## License
 

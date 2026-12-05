@@ -22,6 +22,11 @@ Semantics (see README for the full discussion):
   same task was executed several times -- e.g. a handoff experiment that
   ran each task under several switch points. The main analysis ignores
   it; handoff analysis (`cost_per_task.handoff`) requires it.
+* `agent` is optional and names the agent that made the call within a
+  session -- e.g. "main" for the root agent, "researcher" for a spawned
+  sub-agent. The main analysis ignores it; the harness-tax breakdown
+  (`cost_per_task.tax`) uses it to separate sub-agent spend from the
+  root agent's own calls.
 """
 
 from __future__ import annotations
@@ -47,6 +52,7 @@ class Attempt:
     latency_s: float = 0.0
     attempts: Optional[int] = None
     run_id: Optional[str] = None
+    agent: Optional[str] = None
 
     @property
     def total_tokens(self) -> int:
@@ -71,6 +77,9 @@ class Attempt:
             ),
             run_id=(
                 str(data["run_id"]) if data.get("run_id") is not None else None
+            ),
+            agent=(
+                str(data["agent"]) if data.get("agent") is not None else None
             ),
         )
         for name in ("input_tokens", "output_tokens", "cached_input_tokens"):

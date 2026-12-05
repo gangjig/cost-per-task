@@ -1,0 +1,48 @@
+{"model": "gpt-5", "task_id": "task-x01", "success": false, "input_tokens": 31606, "output_tokens": 364, "cached_input_tokens": 0, "latency_s": 2.66, "attempts": 1, "agent": "main"}
+{"model": "gpt-5", "task_id": "task-x01", "success": false, "input_tokens": 35285, "output_tokens": 438, "cached_input_tokens": 30689, "latency_s": 3.58, "attempts": 2, "agent": "main"}
+{"model": "gpt-5", "task_id": "task-x01", "success": false, "input_tokens": 39341, "output_tokens": 366, "cached_input_tokens": 34313, "latency_s": 5.47, "attempts": 3, "agent": "main"}
+{"model": "claude-haiku-4-5", "task_id": "task-x01", "success": true, "input_tokens": 9297, "output_tokens": 437, "cached_input_tokens": 0, "latency_s": 1.85, "agent": "researcher"}
+{"model": "gpt-5", "task_id": "task-x01", "success": false, "input_tokens": 43292, "output_tokens": 679, "cached_input_tokens": 38035, "latency_s": 4.88, "attempts": 4, "agent": "main"}
+{"model": "gpt-5", "task_id": "task-x01", "success": false, "input_tokens": 47559, "output_tokens": 457, "cached_input_tokens": 42259, "latency_s": 3.11, "attempts": 5, "agent": "main"}
+{"model": "claude-haiku-4-5", "task_id": "task-x01", "success": true, "input_tokens": 8551, "output_tokens": 443, "cached_input_tokens": 0, "latency_s": 1.88, "agent": "researcher"}
+{"model": "gpt-5", "task_id": "task-x01", "success": true, "input_tokens": 51193, "output_tokens": 501, "cached_input_tokens": 46303, "latency_s": 2.62, "attempts": 6, "agent": "main"}
+{"model": "gpt-5", "task_id": "task-x02", "success": false, "input_tokens": 31129, "output_tokens": 564, "cached_input_tokens": 0, "latency_s": 4.12, "attempts": 1, "agent": "main"}
+{"model": "gpt-5", "task_id": "task-x02", "success": false, "input_tokens": 35090, "output_tokens": 594, "cached_input_tokens": 30528, "latency_s": 4.04, "attempts": 2, "agent": "main"}
+{"model": "gpt-5", "task_id": "task-x02", "success": false, "input_tokens": 38895, "output_tokens": 595, "cached_input_tokens": 34187, "latency_s": 3.38, "attempts": 3, "agent": "main"}
+{"model": "claude-haiku-4-5", "task_id": "task-x02", "success": true, "input_tokens": 9778, "output_tokens": 384, "cached_input_tokens": 0, "latency_s": 2.83, "agent": "researcher"}
+{"model": "gpt-5", "task_id": "task-x02", "success": false, "input_tokens": 42822, "output_tokens": 361, "cached_input_tokens": 38224, "latency_s": 5.48, "attempts": 4, "agent": "main"}
+{"model": "gpt-5", "task_id": "task-x02", "success": false, "input_tokens": 46510, "output_tokens": 683, "cached_input_tokens": 42110, "latency_s": 3.55, "attempts": 5, "agent": "main"}
+{"model": "claude-haiku-4-5", "task_id": "task-x02", "success": true, "input_tokens": 8189, "output_tokens": 452, "cached_input_tokens": 0, "latency_s": 1.65, "agent": "researcher"}
+{"model": "gpt-5", "task_id": "task-x02", "success": true, "input_tokens": 50174, "output_tokens": 676, "cached_input_tokens": 45610, "latency_s": 3.49, "attempts": 6, "agent": "main"}
+{"model": "gpt-5", "task_id": "task-x03", "success": false, "input_tokens": 30446, "output_tokens": 536, "cached_input_tokens": 0, "latency_s": 4.64, "attempts": 1, "agent": "main"}
+{"model": "gpt-5", "task_id": "task-x03", "success": false, "input_tokens": 33988, "output_tokens": 589, "cached_input_tokens": 29769, "latency_s": 5.36, "attempts": 2, "agent": "main"}
+{"model": "gpt-5", "task_id": "task-x03", "success": false, "input_tokens": 37510, "output_tokens": 514, "cached_input_tokens": 32889, "latency_s": 2.89, "attempts": 3, "agent": "main"}
+{"model": "claude-haiku-4-5", "task_id": "task-x03", "success": true, "input_tokens": 9332, "output_tokens": 300, "cached_input_tokens": 0, "latency_s": 1.44, "agent": "researcher"}
+{"model": "gpt-5", "task_id": "task-x03", "success": false, "input_tokens": 41413, "output_tokens": 370, "cached_input_tokens": 36405, "latency_s": 3.28, "attempts": 4, "agent": "main"}
+{"model": "gpt-5", "task_id": "task-x03", "success": false, "input_tokens": 45312, "output_tokens": 607, "cached_input_tokens": 40180, "latency_s": 5.72, "attempts": 5, "agent": "main"}
+{"model": "claude-haiku-4-5", "task_id": "task-x03", "success": true, "input_tokens": 9975, "output_tokens": 426, "cached_input_tokens": 0, "latency_s": 2.4, "agent": "researcher"}
+{"model": "gpt-5", "task_id": "task-x03", "success": true, "input_tokens": 49116, "output_tokens": 406, "cached_input_tokens": 44175, "latency_s": 2.77, "attempts": 6, "agent": "main"}
+{"model": "gpt-5", "task_id": "task-x04", "success": false, "input_tokens": 28159, "output_tokens": 582, "cached_input_tokens": 0, "latency_s": 2.95, "attempts": 1, "agent": "main"}
+{"model": "gpt-5", "task_id": "task-x04", "success": false, "input_tokens": 32356, "output_tokens": 670, "cached_input_tokens": 27222, "latency_s": 5.83, "attempts": 2, "agent": "main"}
+{"model": "gpt-5", "task_id": "task-x04", "success": false, "input_tokens": 36162, "output_tokens": 397, "cached_input_tokens": 31051, "latency_s": 3.22, "attempts": 3, "agent": "main"}
+{"model": "claude-haiku-4-5", "task_id": "task-x04", "success": true, "input_tokens": 9482, "output_tokens": 448, "cached_input_tokens": 0, "latency_s": 1.21, "agent": "researcher"}
+{"model": "gpt-5", "task_id": "task-x04", "success": false, "input_tokens": 39683, "output_tokens": 364, "cached_input_tokens": 34969, "latency_s": 3.63, "attempts": 4, "agent": "main"}
+{"model": "gpt-5", "task_id": "task-x04", "success": false, "input_tokens": 43405, "output_tokens": 429, "cached_input_tokens": 38745, "latency_s": 4.63, "attempts": 5, "agent": "main"}
+{"model": "claude-haiku-4-5", "task_id": "task-x04", "success": true, "input_tokens": 9772, "output_tokens": 400, "cached_input_tokens": 0, "latency_s": 2.38, "agent": "researcher"}
+{"model": "gpt-5", "task_id": "task-x04", "success": true, "input_tokens": 47420, "output_tokens": 552, "cached_input_tokens": 42370, "latency_s": 3.6, "attempts": 6, "agent": "main"}
+{"model": "gpt-5", "task_id": "task-x05", "success": false, "input_tokens": 31120, "output_tokens": 481, "cached_input_tokens": 0, "latency_s": 3.71, "attempts": 1, "agent": "main"}
+{"model": "gpt-5", "task_id": "task-x05", "success": false, "input_tokens": 35360, "output_tokens": 611, "cached_input_tokens": 29888, "latency_s": 2.63, "attempts": 2, "agent": "main"}
+{"model": "gpt-5", "task_id": "task-x05", "success": false, "input_tokens": 39610, "output_tokens": 563, "cached_input_tokens": 34139, "latency_s": 4.19, "attempts": 3, "agent": "main"}
+{"model": "claude-haiku-4-5", "task_id": "task-x05", "success": true, "input_tokens": 9997, "output_tokens": 310, "cached_input_tokens": 0, "latency_s": 2.66, "agent": "researcher"}
+{"model": "gpt-5", "task_id": "task-x05", "success": false, "input_tokens": 43263, "output_tokens": 476, "cached_input_tokens": 38912, "latency_s": 5.36, "attempts": 4, "agent": "main"}
+{"model": "gpt-5", "task_id": "task-x05", "success": false, "input_tokens": 47556, "output_tokens": 642, "cached_input_tokens": 42187, "latency_s": 5.62, "attempts": 5, "agent": "main"}
+{"model": "claude-haiku-4-5", "task_id": "task-x05", "success": true, "input_tokens": 8272, "output_tokens": 449, "cached_input_tokens": 0, "latency_s": 1.11, "agent": "researcher"}
+{"model": "gpt-5", "task_id": "task-x05", "success": true, "input_tokens": 51366, "output_tokens": 516, "cached_input_tokens": 46453, "latency_s": 3.79, "attempts": 6, "agent": "main"}
+{"model": "gpt-5", "task_id": "task-x06", "success": false, "input_tokens": 29024, "output_tokens": 574, "cached_input_tokens": 0, "latency_s": 2.56, "attempts": 1, "agent": "main"}
+{"model": "gpt-5", "task_id": "task-x06", "success": false, "input_tokens": 33324, "output_tokens": 636, "cached_input_tokens": 27889, "latency_s": 2.59, "attempts": 2, "agent": "main"}
+{"model": "gpt-5", "task_id": "task-x06", "success": false, "input_tokens": 36972, "output_tokens": 465, "cached_input_tokens": 32556, "latency_s": 2.88, "attempts": 3, "agent": "main"}
+{"model": "claude-haiku-4-5", "task_id": "task-x06", "success": true, "input_tokens": 9204, "output_tokens": 449, "cached_input_tokens": 0, "latency_s": 2.18, "agent": "researcher"}
+{"model": "gpt-5", "task_id": "task-x06", "success": false, "input_tokens": 40688, "output_tokens": 450, "cached_input_tokens": 35811, "latency_s": 4.61, "attempts": 4, "agent": "main"}
+{"model": "gpt-5", "task_id": "task-x06", "success": false, "input_tokens": 44887, "output_tokens": 379, "cached_input_tokens": 40082, "latency_s": 5.9, "attempts": 5, "agent": "main"}
+{"model": "claude-haiku-4-5", "task_id": "task-x06", "success": true, "input_tokens": 8245, "output_tokens": 425, "cached_input_tokens": 0, "latency_s": 1.79, "agent": "researcher"}
+{"model": "gpt-5", "task_id": "task-x06", "success": true, "input_tokens": 48687, "output_tokens": 611, "cached_input_tokens": 44223, "latency_s": 3.5, "attempts": 6, "agent": "main"}

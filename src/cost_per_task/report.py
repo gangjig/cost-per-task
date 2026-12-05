@@ -8,6 +8,7 @@ from typing import Optional
 from .analyze import ModelStats
 from .cache import CacheModelRow, CacheReport
 from .handoff import HandoffPoint, HandoffReport
+from .tax import BUCKETS, BUCKET_LABELS, TaxReport
 
 
 def _money(value: Optional[float]) -> str:
@@ -257,3 +258,81 @@ def cache_to_dict(report: CacheReport, insights: list[str]) -> dict:
 
 def render_cache_json(report: CacheReport, insights: list[str]) -> str:
     return json.dumps(cache_to_dict(report, insights), indent=2) + "\n"
+
+
+def render_tax_markdown(report: TaxReport, insights: list[str]) -> str:
+    lines = [
+        "# Harness tax breakdown",
+        "",
+        f"{report.n_sessions} session(s), {report.n_attempts} "
+        f"attempt(s), {_money(report.total_cost)} total. Each "
+        f"attempt's cost is split by what its tokens were doing; "
+        f"the four buckets sum to the total.",
+        "",
+        "| Bucket | Cost | Share |",
+        "|---|---:|---:|",
+    ]
+    for bucket in BUCKETS:
+        marker = (
+            " **(largest)**" if bucket == report.largest_bucket else ""
+        )
+        lines.append(
+            f"| {BUCKET_LABELS[bucket]}{marker} | "
+            f"{_money(report.bucket_cost(bucket))} | "
+            f"{report.bucket_share(bucket):.0%} |"
+        )
+    if len(report.rows) > 1:
+        lines += [
+            "",
+            "| Model | Sessions | Attempts | Prefix | Context | "
+            "Output | Sub-agent | Total |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+        for r in report.rows:
+            lines.append(
+                f"| {r.model} | {r.sessions} | {r.attempts} | "
+                f"{_money(r.prefix_cost)} | {_money(r.context_cost)} | "
+                f"{_money(r.output_cost)} | {_money(r.subagent_cost)} | "
+                f"{_money(r.total_cost)} |"
+            )
+    lines += ["", "## Assumptions", ""]
+    lines += [f"- {text}" for text in report.assumptions]
+    if insights:
+        lines += ["", "## Insights", ""]
+        lines += [f"- {text}" for text in insights]
+    return "\n".join(lines) + "\n"
+
+
+def tax_to_dict(report: TaxReport, insights: list[str]) -> dict:
+    def bucket_dict(source, bucket: str) -> dict:
+        return {
+            "cost_usd": round(source.bucket_cost(bucket), 6),
+            "share": round(source.bucket_share(bucket), 4),
+        }
+
+    return {
+        "metric": "harness_tax_breakdown_usd",
+        "n_sessions": report.n_sessions,
+        "n_attempts": report.n_attempts,
+        "subagents_marked": report.subagents_marked,
+        "total_cost_usd": round(report.total_cost, 6),
+        "largest_bucket": report.largest_bucket,
+        "buckets": {b: bucket_dict(report, b) for b in BUCKETS},
+        "models": [
+            {
+                "model": r.model,
+                "sessions": r.sessions,
+                "attempts": r.attempts,
+                "total_cost_usd": round(r.total_cost, 6),
+                "largest_bucket": r.largest_bucket,
+                "buckets": {b: bucket_dict(r, b) for b in BUCKETS},
+            }
+            for r in report.rows
+        ],
+        "assumptions": report.assumptions,
+        "insights": insights,
+    }
+
+
+def render_tax_json(report: TaxReport, insights: list[str]) -> str:
+    return json.dumps(tax_to_dict(report, insights), indent=2) + "\n"

@@ -1,5 +1,5 @@
 """Command line interface: cost-per-task {analyze, handoff, cache,
-prices, demo}."""
+tax, prices, demo}."""
 
 from __future__ import annotations
 
@@ -30,7 +30,10 @@ from .report import (
     render_handoff_markdown,
     render_json,
     render_markdown,
+    render_tax_json,
+    render_tax_markdown,
 )
+from .tax import analyze_tax_breakdown, build_tax_insights
 
 
 def _sample_log_path() -> Path:
@@ -57,6 +60,30 @@ def _sample_cache_log_path() -> Path:
             resources.files("cost_per_task").joinpath("data/sample_cache.jsonl")
         )
     )
+
+
+def _sample_tax_log_path() -> Path:
+    return Path(
+        str(
+            resources.files("cost_per_task").joinpath("data/sample_tax.jsonl")
+        )
+    )
+
+
+def _render_tax(
+    log_path: Path,
+    prices: PriceTable,
+    cached_fraction: float,
+    fmt: str,
+) -> str:
+    attempts = load_records(log_path)
+    report = analyze_tax_breakdown(
+        attempts, prices, cached_fraction=cached_fraction
+    )
+    insights = build_tax_insights(report)
+    if fmt == "json":
+        return render_tax_json(report, insights)
+    return render_tax_markdown(report, insights)
 
 
 def _render_cache(
@@ -228,6 +255,19 @@ def build_parser() -> argparse.ArgumentParser:
     )
     _add_pricing_args(p_demo_cache)
 
+    p_tax = sub.add_parser(
+        "tax",
+        help="harness tax breakdown: split a log's cost into repeated "
+        "prefix, accumulated context, new output, and sub-agent calls",
+    )
+    p_tax.add_argument("log", help="path to the run log (JSONL, one attempt per line)")
+    _add_pricing_args(p_tax)
+
+    p_demo_tax = sub.add_parser(
+        "demo-tax", help="run the harness tax breakdown on the bundled sample log"
+    )
+    _add_pricing_args(p_demo_tax)
+
     p_prices = sub.add_parser("prices", help="show the price table in effect")
     p_prices.add_argument(
         "--prices",
@@ -290,6 +330,18 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 else _sample_cache_log_path()
             )
             text = _render_cache(
+                log_path, prices, args.cached_fraction, args.format
+            )
+            _print_or_write(text, args.output)
+            return 0
+
+        if args.command in ("tax", "demo-tax"):
+            log_path = (
+                Path(args.log)
+                if args.command == "tax"
+                else _sample_tax_log_path()
+            )
+            text = _render_tax(
                 log_path, prices, args.cached_fraction, args.format
             )
             _print_or_write(text, args.output)

@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.5.0 — 2026-12-05
+
+- **Harness tax breakdown: where the bill actually goes.** New `tax`
+  subcommand (plus `demo-tax` on a bundled session log) and
+  `analyze_tax_breakdown()` API. One log's total cost is split into
+  four buckets — the repeated prefix (system prompt + tool
+  definitions re-sent every round), accumulated context, new output,
+  and sub-agent calls — each with its dollar amount and share of the
+  bill, the largest flagged. The split is exact: each root-agent
+  attempt's cost is partitioned token-class by token-class (cached
+  tokens attributed to the prefix first, as provider caches match a
+  prefix), so the buckets sum to the same total `analyze` computes.
+  The prefix is estimated as the session's first attempt's input
+  size — the log cannot separate system prompt, tool definitions,
+  and the initial task message inside it — and every report prints
+  its assumptions. Records gain an optional `agent` field naming the
+  agent that made a call within a session: attempts naming a
+  different agent than the session's first attempt are sub-agent
+  calls, billed wholesale into the sub-agent bucket. A log without
+  `agent` fields cannot be split that way — the bucket reports $0
+  and an insight says so, rather than inventing a split. In the
+  bundled sample (6 sessions, 48 attempts, $0.8701), the repeated
+  prefix is the largest bucket at 40%, ahead of accumulated context
+  (23%), new output (21%), and sub-agent calls (15%).
+  Motivated by HarnessTax (arXiv:2612.05657) — across 7,092 runs,
+  swapping the harness around a model barely moved success rates but
+  changed cost by up to 5.1x, with the extra spend concentrated in
+  the re-sent prefix, the growing context, and sub-agent fan-out:
+  https://arxiv.org/abs/2612.05657
+
 ## 0.4.0 — 2026-10-31
 
 - **Cache scenarios: what prompt caching is worth, and what losing it

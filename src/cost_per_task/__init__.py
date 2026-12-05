@@ -15,8 +15,14 @@ from .handoff import (
 )
 from .prices import Price, PriceTable, load_prices
 from .records import Attempt, load_records
+from .tax import (
+    TaxModelRow,
+    TaxReport,
+    analyze_tax_breakdown,
+    build_tax_insights,
+)
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 __all__ = [
     "Attempt",
@@ -27,12 +33,16 @@ __all__ = [
     "ModelStats",
     "Price",
     "PriceTable",
+    "TaxModelRow",
+    "TaxReport",
     "analyze",
     "analyze_cache_scenarios",
     "analyze_handoff",
+    "analyze_tax_breakdown",
     "build_cache_insights",
     "build_handoff_insights",
     "build_insights",
+    "build_tax_insights",
     "load_prices",
     "load_records",
     "__version__",
